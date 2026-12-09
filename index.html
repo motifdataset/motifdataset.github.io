@@ -7,29 +7,101 @@
   <title>SNU MOTIF Dataset</title>
 
   <style>
+    @font-face {
+      font-family: "Inter";
+      src: url("asset/fonts/Inter-latin-variable.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400 600;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Inter Tight";
+      src: url("asset/fonts/InterTight-SemiBold-latin.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Pretendard Variable";
+      src: url("asset/fonts/PretendardVariable.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 45 920;
+      font-display: swap;
+    }
+
     * {
       box-sizing: border-box;
     }
 
     body {
-      font-family: Arial, sans-serif;
+      font-family: "Inter", "Pretendard Variable", system-ui, sans-serif;
+      font-weight: 400;
+      letter-spacing: -0.011em;
       max-width: 1100px;
       margin: 0 auto;
       padding: 60px 24px;
       line-height: 1.7;
-      color: #222;
+      color: #000;
       background-color: #fff;
     }
 
+    .project-heading {
+      container-type: inline-size;
+    }
+
+    .affiliations {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+      gap: clamp(12px, 3vw, 36px);
+      max-width: 540px;
+      margin: 0 auto 24px;
+    }
+
+    .affiliations a {
+      display: flex;
+      min-width: 0;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .affiliations img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .affiliations .snu-logo {
+      width: 128px;
+    }
+
+    .affiliations .ari-logo {
+      width: 150px;
+    }
+
+    .affiliations .nipa-logo {
+      width: 156px;
+    }
+
+    h1, h2, h3 {
+      font-family: "Inter Tight", "Inter", "Pretendard Variable", system-ui, sans-serif;
+      font-weight: 600;
+    }
+
     h1 {
-      font-size: 72px;
+      font-size: 64px;
       margin: 0;
-      letter-spacing: 2px;
+      letter-spacing: -0.012em;
+      line-height: 1.1;
+      color: #000;
       text-align: center;
     }
 
     h2 {
       font-size: 30px;
+      letter-spacing: -0.012em;
       margin-top: 65px;
       margin-bottom: 18px;
       text-align: center;
@@ -37,24 +109,20 @@
 
     h3 {
       font-size: 25px;
+      letter-spacing: -0.008em;
       margin-top: 45px;
       margin-bottom: 12px;
       text-align: center;
     }
 
     .subtitle {
-      font-size: 23px;
-      color: #555;
-      margin-top: 0;
-      text-align: center;
-    }
-
-    .tagline {
-      font-size: 21px;
-      max-width: 850px;
-      margin: 24px auto;
+      font-size: min(21px, 2.85cqw);
+      font-weight: 400;
+      color: #000;
+      margin-top: 8px;
       line-height: 1.5;
       text-align: center;
+      white-space: nowrap;
     }
 
     .links {
@@ -67,20 +135,32 @@
       margin: 8px 15px;
       color: #2563eb;
       text-decoration: none;
-      font-weight: bold;
+      font-weight: 500;
     }
 
     .links a:hover {
       text-decoration: underline;
     }
 
-    .description {
+    .description,
+    .motion-section p {
       font-size: 17px;
-      color: #444;
       max-width: 900px;
-      margin: 15px auto 30px;
       line-height: 1.8;
       text-align: left;
+    }
+
+    .description {
+      margin: 15px auto 30px;
+    }
+
+    .description strong {
+      font-weight: 500;
+      background-color: #e4f1ff;
+      border-radius: 0.3em;
+      padding: 0.16em 0.26em;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
     }
 
     .video-container {
@@ -105,12 +185,7 @@
     }
 
     .motion-section p {
-      max-width: 900px;
       margin: 0 auto 20px;
-      font-size: 17px;
-      color: #555;
-      line-height: 1.8;
-      text-align: left;
     }
 
     .placeholder {
@@ -118,8 +193,7 @@
       background: #f7f7f7;
       border: 1px solid #e5e5e5;
       border-radius: 8px;
-      color: #888;
-      font-size: 16px;
+      font-size: 17px;
       text-align: center;
     }
 
@@ -129,7 +203,11 @@
       }
 
       h1 {
-        font-size: 48px;
+        font-size: clamp(28px, 8.5vw, 48px);
+      }
+
+      .affiliations {
+        margin-bottom: 20px;
       }
 
       h2 {
@@ -140,16 +218,9 @@
         font-size: 22px;
       }
 
-      .subtitle {
-        font-size: 18px;
-      }
-
-      .tagline {
-        font-size: 18px;
-      }
-
       .description,
-      .motion-section p {
+      .motion-section p,
+      .placeholder {
         font-size: 15px;
       }
     }
@@ -159,13 +230,21 @@
 <body>
 
   <!-- Header -->
-  <h1>MOTIF</h1>
-  <p class="subtitle">MOTion with Integrated Fingers</p>
-
-  <p class="tagline">
-    A Language-Annotated Motion Capture Dataset of
-    Expressive Whole-Body Motion with Fingers
-  </p>
+  <header class="project-heading">
+    <div class="affiliations" aria-label="Affiliations">
+      <a href="https://en.snu.ac.kr/">
+        <img class="snu-logo" src="asset/brand/seoul-national-university.png" width="156" height="66" alt="Seoul National University">
+      </a>
+      <a href="https://arisnu.squarespace.com/">
+        <img class="ari-logo" src="asset/brand/ari-lab.png" width="391" height="82" alt="Autonomous Robot Intelligence Laboratory">
+      </a>
+      <a href="https://www.nipa.kr/">
+        <img class="nipa-logo" src="asset/brand/nipa.png" width="272" height="45" alt="NIPA 정보통신산업진흥원">
+      </a>
+    </div>
+    <h1>SNU MOTIF Dataset</h1>
+    <p class="subtitle">A Language-Annotated Motion Capture Dataset with Integrated Fingers</p>
+  </header>
 
   <div class="links">
     <a href="#">Paper (Coming Soon)</a>
@@ -181,10 +260,8 @@
     MOTIF is a large-scale human motion capture dataset comprising
     approximately <strong>65 hours of motion data</strong>,
     captured using <strong>40 Vicon Vero 2.2 cameras</strong>.
-    It features expressive whole-body movements with detailed
-    finger articulations, paired with natural language descriptions.
-    The dataset includes numerous
-    <strong>long-horizon motion sequences exceeding 30 seconds</strong>,
+    It features expressive whole-body movements with <strong>detailed finger articulations</strong>.
+    The dataset includes <strong>over 7,000 distinct motion clips paired with natural-language captions</strong>,
     spanning a wide range of human behaviors.
   </p>
 
@@ -200,7 +277,7 @@
   <!-- Main Motion Visualization -->
   <div class="video-container">
     <video autoplay muted loop playsinline controls preload="metadata">
-      <source src="asset/smplx_20_grid_5x4_vf.mp4" type="video/mp4">
+      <source src="asset/MOTIF_TEASER_FINAL.mp4" type="video/mp4">
       Your browser does not support HTML5 video.
     </video>
   </div>
@@ -246,7 +323,7 @@
 
     <div class="video-container">
       <video autoplay muted loop playsinline controls preload="metadata">
-        <source src="asset/motif_dance.mp4" type="video/mp4">
+        <source src="asset/motif_dance_04602_im.mp4" type="video/mp4">
         Your browser does not support HTML5 video.
       </video>
     </div>
@@ -265,8 +342,11 @@
       and natural hand and finger gestures.
     </p>
 
-    <div class="placeholder">
-      Object Interaction Video (Coming Soon)
+    <div class="video-container">
+      <video autoplay muted loop playsinline controls preload="metadata">
+        <source src="asset/motif_object_interaction.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
     </div>
 
   </section>
@@ -283,8 +363,11 @@
       lying down, and other scene-dependent everyday activities.
     </p>
 
-    <div class="placeholder">
-      Scene Interaction Video (Coming Soon)
+    <div class="video-container">
+      <video autoplay muted loop playsinline controls preload="metadata">
+        <source src="asset/motif_scene_interaction_continuous_stairs.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
     </div>
 
   </section>
