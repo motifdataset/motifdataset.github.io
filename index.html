@@ -309,6 +309,7 @@
     @media(max-width:720px){.repair-example-grid{grid-template-columns:1fr;gap:26px}}
   </style>
   <link rel="stylesheet" href="asset/retargeting.css">
+  <link rel="stylesheet" href="asset/motif-data.css">
   <script defer src="asset/retargeting.js"></script>
 </head>
 
@@ -381,6 +382,31 @@
   <!-- Motion Categories -->
   <h2>Motion Diversity</h2>
 
+  <div class="motif-distribution">
+    <p>
+      MOTIF covers a broad range of human motion: everyday movement, locomotion, dance,
+      interaction with objects and the surrounding scene, gestures and communication,
+      acting and characters, exercise, sports and acrobatics, and movement on the floor.
+      The table shows how its 25,992 captioned segments (51.8 hours) are spread across these categories.
+    </p>
+    <table class="motif-category-table">
+      <caption>Motion categories by duration</caption>
+      <thead><tr><th scope="col">Category</th><th scope="col">Share</th></tr></thead>
+      <tbody>
+          <tr><th scope="row">Dance Movement</th><td class="motif-share"><div class="motif-bar"><span style="width:100.0%"></span><output>41.6%</output></div></td></tr>
+          <tr><th scope="row">Everyday &amp; In-place</th><td class="motif-share"><div class="motif-bar"><span style="width:61.8%"></span><output>25.7%</output></div></td></tr>
+          <tr><th scope="row">Locomotion</th><td class="motif-share"><div class="motif-bar"><span style="width:30.0%"></span><output>12.5%</output></div></td></tr>
+          <tr><th scope="row">Scene Interaction</th><td class="motif-share"><div class="motif-bar"><span style="width:10.8%"></span><output>4.5%</output></div></td></tr>
+          <tr><th scope="row">Gesture &amp; Communication</th><td class="motif-share"><div class="motif-bar"><span style="width:10.1%"></span><output>4.2%</output></div></td></tr>
+          <tr><th scope="row">Floor &amp; Falls</th><td class="motif-share"><div class="motif-bar"><span style="width:9.4%"></span><output>3.9%</output></div></td></tr>
+          <tr><th scope="row">Exercise</th><td class="motif-share"><div class="motif-bar"><span style="width:6.0%"></span><output>2.5%</output></div></td></tr>
+          <tr><th scope="row">Acting &amp; Character</th><td class="motif-share"><div class="motif-bar"><span style="width:4.6%"></span><output>1.9%</output></div></td></tr>
+          <tr><th scope="row">Sports &amp; Acrobatics</th><td class="motif-share"><div class="motif-bar"><span style="width:4.1%"></span><output>1.7%</output></div></td></tr>
+          <tr><th scope="row">Object Interaction</th><td class="motif-share"><div class="motif-bar"><span style="width:3.6%"></span><output>1.5%</output></div></td></tr>
+      </tbody>
+    </table>
+  </div>
+
 
   <!-- (a) Locomotion -->
   <section class="motion-section">
@@ -402,6 +428,14 @@
       </video>
       <noscript><a href="asset/motif_locomotion.mp4">Open the video</a></noscript>
     </div>
+    <div class="video-container">
+      <video class="deferred-video" autoplay muted loop playsinline controls preload="none"
+             width="1920" height="1080" data-src="asset/smplx-sections/a_locomotion.mp4">
+        Your browser does not support HTML5 video.
+      </video>
+      <noscript><a href="asset/smplx-sections/a_locomotion.mp4">Open the video</a></noscript>
+    </div>
+    <p class="motif-video-note">SMPL-X bodies with their captions</p>
 
   </section>
 
@@ -424,6 +458,14 @@
       </video>
       <noscript><a href="asset/motif_dance_04602_im.mp4">Open the video</a></noscript>
     </div>
+    <div class="video-container">
+      <video class="deferred-video" autoplay muted loop playsinline controls preload="none"
+             width="1920" height="1080" data-src="asset/smplx-sections/b_dance.mp4">
+        Your browser does not support HTML5 video.
+      </video>
+      <noscript><a href="asset/smplx-sections/b_dance.mp4">Open the video</a></noscript>
+    </div>
+    <p class="motif-video-note">SMPL-X bodies with their captions</p>
 
   </section>
 
@@ -446,6 +488,14 @@
       </video>
       <noscript><a href="asset/motif_object_interaction.mp4">Open the video</a></noscript>
     </div>
+    <div class="video-container">
+      <video class="deferred-video" autoplay muted loop playsinline controls preload="none"
+             width="1920" height="1080" data-src="asset/smplx-sections/c_object.mp4">
+        Your browser does not support HTML5 video.
+      </video>
+      <noscript><a href="asset/smplx-sections/c_object.mp4">Open the video</a></noscript>
+    </div>
+    <p class="motif-video-note">SMPL-X bodies with their captions</p>
 
   </section>
 
@@ -468,7 +518,31 @@
       </video>
       <noscript><a href="asset/motif_scene_interaction_continuous_stairs.mp4?v=00477-74">Open the video</a></noscript>
     </div>
+    <div class="video-container">
+      <video class="deferred-video" autoplay muted loop playsinline controls preload="none"
+             width="1920" height="1080" data-src="asset/smplx-sections/d_scene.mp4">
+        Your browser does not support HTML5 video.
+      </video>
+      <noscript><a href="asset/smplx-sections/d_scene.mp4">Open the video</a></noscript>
+    </div>
+    <p class="motif-video-note">SMPL-X bodies with their captions</p>
 
+  </section>
+
+  <!-- (e) More Motions -->
+  <section class="motion-section" id="more-motions">
+    <h3>(e) More Motions</h3>
+    <p>
+      MOTIF also covers gestures and communication, acting and characters,
+      sports and acrobatics, and movement on the floor, including rolls and falls.
+    </p>
+    <div class="video-container">
+      <video class="deferred-video" autoplay muted loop playsinline controls preload="none"
+             width="1920" height="1080" data-src="asset/smplx-sections/e_more.mp4">
+        Your browser does not support HTML5 video.
+      </video>
+      <noscript><a href="asset/smplx-sections/e_more.mp4">Open the video</a></noscript>
+    </div>
   </section>
 
   <section class="repair-website-preview" id="smplx-repair" aria-labelledby="repair-preview-heading">
@@ -605,6 +679,41 @@
       </table>
     </div>
     <p class="retargeting-benchmark-note" id="retargeting-benchmark-note">Mean first-frame errors over 7,620 clips against mapped SMPL-X poses, excluding hands. Lower is better.</p>
+  </section>
+
+  <section class="motif-captions" id="caption-generation" aria-labelledby="caption-generation-heading">
+    <h2 id="caption-generation-heading">Caption Generation</h2>
+    <p class="description">
+      Each segment of up to 10 seconds has three English captions, written by a multimodal LLM in two stages.
+      The model first describes what it sees, phase by phase, and then writes the captions from that description,
+      so that the captions stay grounded in the motion, including the hands.
+    </p>
+    <ol class="motif-caption-steps">
+      <li><strong>Render</strong>The body every 0.7 s from the front right, both hands from the palm side, the pelvis path from above, and a numeric summary of posture, travel, foot and hand contacts and finger activity.</li>
+      <li><strong>Observe</strong>The model describes the motion in time order: body posture, support, travel and what each hand does.</li>
+      <li><strong>Write</strong>From the observation it writes three captions. Automatic checks for left and right, length and wording send failing answers back for another try.</li>
+    </ol>
+    <div class="motif-caption-example">
+      <h3>Example: motion 03387</h3>
+      <figure>
+        <img src="asset/caption-pipeline/03387-body.webp" width="1460" height="686" loading="lazy"
+             alt="Twelve rendered frames of a body raising both hands overhead in a heart shape, then lowering the arms">
+        <figcaption>Body frames given to the model (left hand blue, right hand red).</figcaption>
+      </figure>
+      <figure>
+        <img src="asset/caption-pipeline/03387-hands.webp" width="1690" height="328" loading="lazy"
+             alt="Close-ups of the left and right hands at the same twelve moments">
+        <figcaption>Hand close-ups at the same moments.</figcaption>
+      </figure>
+      <dl class="motif-caption-list">
+        <dt>Short</dt>
+        <dd>A person stands <strong>with both hands joined overhead in a heart shape</strong>.</dd>
+        <dt>Detailed</dt>
+        <dd>A person pauses in an expressive pose <strong>with both hands forming a heart overhead</strong>, then lowers both arms and relaxes.</dd>
+        <dt>Plain</dt>
+        <dd>A person holds a pose overhead <strong>with both hands forming a heart</strong>, then lowers both arms.</dd>
+      </dl>
+    </div>
   </section>
 
 <script>

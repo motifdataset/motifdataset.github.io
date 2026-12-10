@@ -1,0 +1,197 @@
+/* Category distribution, SMPL-X section videos, (e) More Motions and Caption Generation. */
+
+.motif-distribution {
+  max-width: 900px;
+  margin: 0 auto 10px;
+}
+
+.motif-distribution p {
+  font-size: 17px;
+  line-height: 1.8;
+  margin: 0 0 18px;
+}
+
+.motif-category-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.motif-category-table caption {
+  text-align: left;
+  font-family: "Inter Tight", "Inter", "Pretendard Variable", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.motif-category-table th,
+.motif-category-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #e6eaee;
+  text-align: left;
+  font-weight: 400;
+  vertical-align: middle;
+}
+
+.motif-category-table thead th {
+  font-size: 13px;
+  color: #505963;
+  border-bottom-color: #c9d0d7;
+}
+
+.motif-category-table .motif-share {
+  width: 50%;
+}
+
+.motif-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.motif-bar span {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  background: #3a5d9c;
+  min-width: 3px;
+}
+
+.motif-bar output {
+  font-variant-numeric: tabular-nums;
+  min-width: 3.2em;
+}
+
+.motif-video-note {
+  margin: -16px auto 0 !important;
+  font-size: 14px !important;
+  color: #505963;
+  text-align: center !important;
+}
+
+/* Caption Generation */
+.motif-captions {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 42px 0 20px;
+}
+
+.motif-captions h2 {
+  margin-top: 0;
+}
+
+.motif-caption-steps {
+  max-width: 900px;
+  margin: 26px auto 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  counter-reset: motif-step;
+}
+
+.motif-caption-steps li {
+  counter-increment: motif-step;
+  border-top: 2px solid #3a5d9c;
+  padding-top: 10px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.motif-caption-steps li::before {
+  content: counter(motif-step);
+  display: block;
+  font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+  font-weight: 600;
+  color: #3a5d9c;
+  font-size: 14px;
+}
+
+.motif-caption-steps strong {
+  display: block;
+  font-family: "Inter Tight", "Inter", "Pretendard Variable", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+
+.motif-caption-example {
+  max-width: 900px;
+  margin: 36px auto 0;
+}
+
+.motif-caption-example h3 {
+  margin-top: 0;
+}
+
+.motif-caption-example figure {
+  margin: 0 0 14px;
+}
+
+.motif-caption-example img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #e6eaee;
+  border-radius: 8px;
+}
+
+.motif-caption-example figcaption {
+  font-size: 13px;
+  color: #505963;
+  margin-top: 6px;
+}
+
+.motif-caption-list {
+  margin: 20px 0 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 10px 18px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.motif-caption-list dt {
+  font-family: "Inter Tight", "Inter", system-ui, sans-serif;
+  font-weight: 600;
+  color: #505963;
+}
+
+.motif-caption-list dd {
+  margin: 0;
+}
+
+.motif-caption-list strong {
+  font-weight: 500;
+  background-color: #e4f1ff;
+  border-radius: 0.3em;
+  padding: 0.16em 0.26em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@media (max-width: 720px) {
+  .motif-caption-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .motif-caption-list {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .motif-caption-list dd {
+    margin-bottom: 10px;
+  }
+
+  .motif-category-table .motif-share {
+    width: 40%;
+  }
+
+  .motif-distribution p {
+    font-size: 15px;
+  }
+}
