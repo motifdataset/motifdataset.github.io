@@ -64,13 +64,6 @@
   min-width: 3.2em;
 }
 
-.motif-video-note {
-  margin: -16px auto 0 !important;
-  font-size: 14px !important;
-  color: #505963;
-  text-align: center !important;
-}
-
 /* Caption Generation */
 .motif-captions {
   max-width: 1100px;
@@ -119,12 +112,18 @@
 }
 
 .motif-caption-example {
-  max-width: 900px;
-  margin: 36px auto 0;
+  margin: 36px 0 0;
 }
 
 .motif-caption-example h3 {
   margin-top: 0;
+}
+
+.motif-caption-example figcaption,
+.motif-caption-list {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .motif-caption-example figure {
@@ -146,7 +145,7 @@
 }
 
 .motif-caption-list {
-  margin: 20px 0 0;
+  margin-top: 20px;
   display: grid;
   grid-template-columns: max-content 1fr;
   gap: 10px 18px;
@@ -193,5 +192,52 @@
 
   .motif-distribution p {
     font-size: 15px;
+  }
+}
+
+.motif-donut-figure {
+  margin: 8px 0 0;
+}
+
+.motif-donut-figure figcaption {
+  font-family: "Inter Tight", "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  margin: 0 0 4px;
+}
+
+.motif-donut {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.motif-donut text {
+  font-size: 15px;
+  fill: #191919;
+}
+
+.motif-donut .motif-donut-value {
+  fill: #505963;
+  font-variant-numeric: tabular-nums;
+}
+
+.motif-donut .motif-donut-total {
+  font-family: "Inter Tight", "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+}
+
+/* the donut on wide screens, the table on phones */
+.motif-distribution .motif-category-table {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .motif-donut-figure {
+    display: none;
+  }
+  .motif-distribution .motif-category-table {
+    display: table;
   }
 }
