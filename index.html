@@ -56,7 +56,7 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       align-items: center;
       gap: clamp(12px, 3vw, 36px);
-      max-width: 540px;
+      max-width: 600px;
       margin: 0 auto 24px;
     }
 
@@ -74,15 +74,15 @@
     }
 
     .affiliations .snu-logo {
-      width: 128px;
+      width: 138px;
     }
 
     .affiliations .ari-logo {
-      width: 150px;
+      width: 172px;
     }
 
     .affiliations .nipa-logo {
-      width: 156px;
+      width: 178px;
     }
 
     h1, h2, h3 {
@@ -176,6 +176,10 @@
       background-color: #000;
     }
 
+    .deferred-video {
+      aspect-ratio: 16 / 9;
+    }
+
     .motion-section {
       margin-top: 60px;
     }
@@ -224,7 +228,24 @@
         font-size: 15px;
       }
     }
+    .repair-website-preview{max-width:1100px;margin:0 auto;padding:42px 0 62px;scroll-margin-top:24px;color:#000;font-family:"Inter","Pretendard Variable",system-ui,sans-serif;letter-spacing:-.011em}
+    .repair-website-preview h2{font-family:"Inter Tight","Inter","Pretendard Variable",system-ui,sans-serif;font-weight:600;color:#000;text-align:center}
+    .repair-website-preview h2{font-size:clamp(25px,4vw,30px);margin:0 0 18px}
+    .repair-summary{max-width:900px;margin:0 auto;font-size:clamp(15px,1.65vw,17px);line-height:1.8}
+    .repair-example-grid{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+    .repair-example{min-width:0;margin:0;padding-top:13px;border-top:1px solid #dfe3e8}
+    .repair-example figcaption{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:11px;font-size:.84rem;color:#505963;line-height:1.5}
+    .repair-example figcaption strong{font-family:"Inter Tight","Inter","Pretendard Variable",system-ui,sans-serif;font-weight:600;font-size:1rem;color:#000}
+    .repair-pair-labels{display:grid;grid-template-columns:1fr 1fr;margin-bottom:5px;text-align:center;font-size:.8rem;font-weight:600}
+    .repair-pair-labels span:first-child{color:#a13d32}.repair-pair-labels span:last-child{color:#08786c}
+    .repair-example a{display:block;border:1px solid #e6eaee;border-radius:8px;overflow:hidden;background:#eff2f6}
+    .repair-example a:focus-visible{outline:2px solid #08786c;outline-offset:3px}
+    .repair-example img{display:block;width:100%;height:auto}
+    .repair-close-label{margin:9px 0 5px;text-align:center;font-size:.77rem;color:#505963}
+    @media(max-width:720px){.repair-example-grid{grid-template-columns:1fr;gap:26px}}
   </style>
+  <link rel="stylesheet" href="asset/retargeting.css">
+  <script defer src="asset/retargeting.js"></script>
 </head>
 
 <body>
@@ -233,13 +254,13 @@
   <header class="project-heading">
     <div class="affiliations" aria-label="Affiliations">
       <a href="https://en.snu.ac.kr/">
-        <img class="snu-logo" src="asset/brand/seoul-national-university.png" width="156" height="66" alt="Seoul National University">
+        <img class="snu-logo" src="asset/brand/seoul-national-university-hd.png" width="369" height="158" alt="Seoul National University">
       </a>
       <a href="https://arisnu.squarespace.com/">
-        <img class="ari-logo" src="asset/brand/ari-lab.png" width="391" height="82" alt="Autonomous Robot Intelligence Laboratory">
+        <img class="ari-logo" src="asset/brand/ari-lab-native.png" width="396" height="83" alt="Autonomous Robot Intelligence Laboratory">
       </a>
       <a href="https://www.nipa.kr/">
-        <img class="nipa-logo" src="asset/brand/nipa.png" width="272" height="45" alt="NIPA 정보통신산업진흥원">
+        <img class="nipa-logo" src="asset/brand/nipa-hd.png" width="971" height="171" alt="NIPA 정보통신산업진흥원">
       </a>
     </div>
     <h1>SNU MOTIF Dataset</h1>
@@ -301,10 +322,11 @@
     </p>
 
     <div class="video-container">
-      <video autoplay muted loop playsinline controls preload="metadata">
-        <source src="asset/motif_locomotion.mp4" type="video/mp4">
+      <video class="deferred-video" autoplay muted loop playsinline controls preload="none"
+             width="1920" height="1080" data-src="asset/motif_locomotion.mp4">
         Your browser does not support HTML5 video.
       </video>
+      <noscript><a href="asset/motif_locomotion.mp4">Open the video</a></noscript>
     </div>
 
   </section>
@@ -322,10 +344,11 @@
     </p>
 
     <div class="video-container">
-      <video autoplay muted loop playsinline controls preload="metadata">
-        <source src="asset/motif_dance_04602_im.mp4" type="video/mp4">
+      <video class="deferred-video" autoplay muted loop playsinline controls preload="none"
+             width="1920" height="1080" data-src="asset/motif_dance_04602_im.mp4">
         Your browser does not support HTML5 video.
       </video>
+      <noscript><a href="asset/motif_dance_04602_im.mp4">Open the video</a></noscript>
     </div>
 
   </section>
@@ -343,10 +366,11 @@
     </p>
 
     <div class="video-container">
-      <video autoplay muted loop playsinline controls preload="metadata">
-        <source src="asset/motif_object_interaction.mp4" type="video/mp4">
+      <video class="deferred-video" autoplay muted loop playsinline controls preload="none"
+             width="1920" height="1080" data-src="asset/motif_object_interaction.mp4">
         Your browser does not support HTML5 video.
       </video>
+      <noscript><a href="asset/motif_object_interaction.mp4">Open the video</a></noscript>
     </div>
 
   </section>
@@ -364,13 +388,174 @@
     </p>
 
     <div class="video-container">
-      <video autoplay muted loop playsinline controls preload="metadata">
-        <source src="asset/motif_scene_interaction_continuous_stairs.mp4?v=00477-74" type="video/mp4">
+      <video class="deferred-video" autoplay muted loop playsinline controls preload="none"
+             width="1920" height="1080" data-src="asset/motif_scene_interaction_continuous_stairs.mp4?v=00477-74">
         Your browser does not support HTML5 video.
       </video>
+      <noscript><a href="asset/motif_scene_interaction_continuous_stairs.mp4?v=00477-74">Open the video</a></noscript>
     </div>
 
   </section>
+
+  <section class="repair-website-preview" id="smplx-repair" aria-labelledby="repair-preview-heading">
+    <h2 id="repair-preview-heading">SMPL-X Repair</h2>
+    <p class="repair-summary">We detect abrupt changes in local joint rotations using geodesic distance on SO(3) and split the affected tracks into segments.
+      We compare quaternion medoids on either side of each jump with a per-joint prior sampled from other clips to identify the better-supported branch.
+      We apply a single relative rotation to the unsupported segment and smooth its boundaries with SLERP.</p>
+    <div class="repair-example-grid">
+      <figure class="repair-example">
+        <figcaption><strong>Right foot</strong><span>Motion 04069</span></figcaption>
+        <div class="repair-pair-labels"><span>Before</span><span>After</span></div>
+        <a href="asset/smplx-repair/04069-full.webp" target="_blank" rel="noopener">
+          <img src="asset/smplx-repair/04069-full.webp" loading="lazy" width="1600" height="600" alt="Full-body comparison for motion 04069, before on the left and after on the right">
+        </a>
+        <p class="repair-close-label">Close-up</p>
+        <a href="asset/smplx-repair/04069-detail.webp" target="_blank" rel="noopener">
+          <img src="asset/smplx-repair/04069-detail.webp" loading="lazy" width="1600" height="600" alt="Right foot surface before and after repair, from the same close-up angle">
+        </a>
+      </figure>
+      <figure class="repair-example">
+        <figcaption><strong>Right upper arm</strong><span>Motion 05233</span></figcaption>
+        <div class="repair-pair-labels"><span>Before</span><span>After</span></div>
+        <a href="asset/smplx-repair/05233-full.webp" target="_blank" rel="noopener">
+          <img src="asset/smplx-repair/05233-full.webp" loading="lazy" width="1600" height="600" alt="Full-body comparison for motion 05233, before on the left and after on the right">
+        </a>
+        <p class="repair-close-label">Close-up</p>
+        <a href="asset/smplx-repair/05233-detail.webp" target="_blank" rel="noopener">
+          <img src="asset/smplx-repair/05233-detail.webp" loading="lazy" width="1600" height="600" alt="Right upper arm surface before and after repair, from the same close-up angle">
+        </a>
+      </figure>
+      <figure class="repair-example">
+        <figcaption><strong>Left forearm</strong><span>Motion 00448</span></figcaption>
+        <div class="repair-pair-labels"><span>Before</span><span>After</span></div>
+        <a href="asset/smplx-repair/00448-full.webp" target="_blank" rel="noopener">
+          <img src="asset/smplx-repair/00448-full.webp" loading="lazy" width="1600" height="600" alt="Full-body comparison for motion 00448, before on the left and after on the right">
+        </a>
+        <p class="repair-close-label">Close-up</p>
+        <a href="asset/smplx-repair/00448-detail.webp" target="_blank" rel="noopener">
+          <img src="asset/smplx-repair/00448-detail.webp" loading="lazy" width="1600" height="600" alt="Left forearm surface before and after repair, from the same close-up angle">
+        </a>
+      </figure>
+      <figure class="repair-example">
+        <figcaption><strong>Right forearm</strong><span>Motion 01580</span></figcaption>
+        <div class="repair-pair-labels"><span>Before</span><span>After</span></div>
+        <a href="asset/smplx-repair/01580-full.webp" target="_blank" rel="noopener">
+          <img src="asset/smplx-repair/01580-full.webp" loading="lazy" width="1600" height="600" alt="Full-body comparison for motion 01580, before on the left and after on the right">
+        </a>
+        <p class="repair-close-label">Close-up</p>
+        <a href="asset/smplx-repair/01580-detail.webp" target="_blank" rel="noopener">
+          <img src="asset/smplx-repair/01580-detail.webp" loading="lazy" width="1600" height="600" alt="Right forearm surface before and after repair, from the same close-up angle">
+        </a>
+      </figure>
+      <figure class="repair-example">
+        <figcaption><strong>Left wrist</strong><span>Motion 05821</span></figcaption>
+        <div class="repair-pair-labels"><span>Before</span><span>After</span></div>
+        <a href="asset/smplx-repair/05821-full.webp" target="_blank" rel="noopener">
+          <img src="asset/smplx-repair/05821-full.webp" loading="lazy" width="1600" height="600" alt="Full-body comparison for motion 05821, before on the left and after on the right">
+        </a>
+        <p class="repair-close-label">Close-up</p>
+        <a href="asset/smplx-repair/05821-detail.webp" target="_blank" rel="noopener">
+          <img src="asset/smplx-repair/05821-detail.webp" loading="lazy" width="1600" height="600" alt="Left wrist surface before and after repair, from the same close-up angle">
+        </a>
+      </figure>
+      <figure class="repair-example">
+        <figcaption><strong>Left toe base</strong><span>Motion 00508</span></figcaption>
+        <div class="repair-pair-labels"><span>Before</span><span>After</span></div>
+        <a href="asset/smplx-repair/00508-full.webp" target="_blank" rel="noopener">
+          <img src="asset/smplx-repair/00508-full.webp" loading="lazy" width="1600" height="600" alt="Full-body comparison for motion 00508, before on the left and after on the right">
+        </a>
+        <p class="repair-close-label">Close-up</p>
+        <a href="asset/smplx-repair/00508-detail.webp" target="_blank" rel="noopener">
+          <img src="asset/smplx-repair/00508-detail.webp" loading="lazy" width="1600" height="600" alt="Left toe base surface before and after repair, from the same close-up angle">
+        </a>
+      </figure>
+    </div>
+  </section>
+
+  <section class="retargeting" id="retargeting" aria-labelledby="retargeting-heading">
+    <h2 id="retargeting-heading">Retargeting Method</h2>
+    <p class="retargeting-summary">GMR and OmniRetarget’s interaction-mesh solver both warm-start subsequent frames from the previous robot pose, so a poor fit at frame zero can persist into later frames. We propose <strong>T-pose interpolation</strong>, which gives GMR ten interpolated frames to move from a canonical T-pose to the first SMPL-X pose. We discard the added frames after retargeting. <a href="https://arxiv.org/abs/2510.02252">[GMR]</a> <a href="https://arxiv.org/abs/2509.26633">[OmniRetarget]</a></p>
+
+    <p class="retargeting-summary">Across 7,620 clips, T-pose interpolation achieved the lowest first-frame heading, bone-direction, and mapped-link rotation errors. Solver time was close to repeated-frame GMR and about one-tenth that of our cuRobo-inspired 64-seed IK baseline. <a href="https://arxiv.org/abs/2310.17274">[cuRobo]</a></p>
+
+    <div class="retargeting-demo" id="retargeting-demo">
+      <h3 class="retargeting-demo-heading">Reaching the first pose</h3>
+      <div class="retargeting-methods" role="group" aria-label="Initialization method">
+        <button type="button" data-method="gmr" aria-pressed="false">GMR repeat-5</button>
+        <button type="button" data-method="im" aria-pressed="false">InteractionMesh SQP30</button>
+        <button type="button" data-method="global64" aria-pressed="false">Global IK 64-seed</button>
+        <button type="button" data-method="tpose10" aria-pressed="true">T-pose interpolation · 10 frames</button>
+      </div>
+      <div class="retargeting-controls">
+        <p class="retargeting-method-note" id="retargeting-method-note" aria-live="polite">We first fit the robot to the T-pose with five successive GMR solves, then follow the interpolated poses to the first reference frame.</p>
+        <label for="retargeting-motion">Motion
+          <select id="retargeting-motion">
+            <option>00525</option><option>00607</option><option>00012</option>
+            <option>00908</option><option>00111</option><option>00991</option>
+          </select>
+        </label>
+      </div>
+      <div class="retargeting-poses">
+        <figure><div class="retargeting-pose"><img data-pose="start" alt="Starting robot pose"></div><figcaption>Start</figcaption></figure>
+        <figure>
+          <div class="retargeting-pose retargeting-moving">
+            <img data-pose="intermediate" alt="Intermediate robot pose">
+            <div class="retargeting-playback" role="group" aria-label="Intermediate state playback">
+              <output id="retargeting-step-label" for="retargeting-step"></output>
+              <button type="button" id="retargeting-play" aria-label="Pause initialization">Ⅱ</button>
+              <input id="retargeting-step" type="range" min="0" max="10" value="0" aria-label="Initialization step">
+            </div>
+          </div>
+          <figcaption>Intermediate state</figcaption>
+        </figure>
+        <figure><div class="retargeting-pose"><img data-pose="final" alt="Retargeted first pose"></div><figcaption>End (frame 0)</figcaption></figure>
+        <figure><div class="retargeting-pose"><img data-pose="target" alt="SMPL-X first-frame target"></div><figcaption>SMPL-X · frame 0</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="retargeting-table-scroll" role="region" aria-label="First-frame benchmark table" tabindex="0">
+      <table class="retargeting-table" aria-describedby="retargeting-benchmark-note">
+        <caption>First-frame retargeting benchmark</caption>
+        <thead><tr>
+          <th scope="col">Method</th><th scope="col">Time <span>s per clip · first 5 frames</span><span>1,000 clips</span></th>
+          <th scope="col">Root position <span>cm</span></th><th scope="col">Heading <span>°</span></th>
+          <th scope="col">Joint position <span>root-aligned cm</span></th><th scope="col">Bone direction <span>°</span></th>
+          <th scope="col">Link rotation <span>°</span></th>
+        </tr></thead>
+        <tbody>
+          <tr><th scope="row">GMR repeat-5</th><td><strong>0.141</strong></td><td>2.702</td><td>26.403</td><td>13.518</td><td>20.707</td><td>23.787</td></tr>
+          <tr><th scope="row">InteractionMesh SQP30</th><td>25.336 <small class="retargeting-time-note">end-to-end</small></td><td>13.204</td><td>4.495</td><td><strong>8.314</strong></td><td>12.954</td><td>30.683</td></tr>
+          <tr><th scope="row">Global IK 64-seed</th><td>1.856</td><td><strong>1.559</strong></td><td>9.569</td><td>8.992</td><td>12.122</td><td>11.826</td></tr>
+          <tr class="retargeting-ours"><th scope="row">T-pose interpolation · 10 frames<span class="retargeting-time-note">includes SMPL-X repair on flagged clips</span></th><td>0.175</td><td>1.620</td><td><strong>2.893</strong></td><td>9.023</td><td><strong>10.770</strong></td><td><strong>7.861</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="retargeting-benchmark-note" id="retargeting-benchmark-note">Mean first-frame errors over 7,620 clips against mapped SMPL-X poses, excluding hands. Lower is better.</p>
+  </section>
+
+<script>
+  const galleryVideos = document.querySelectorAll('video[data-src]');
+
+  function loadGalleryVideo(video) {
+    video.src = video.dataset.src;
+    video.removeAttribute('data-src');
+    video.load();
+  }
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          observer.unobserve(entry.target);
+          loadGalleryVideo(entry.target);
+        }
+      }
+    }, { rootMargin: '160px 0px' });
+    galleryVideos.forEach((video) => observer.observe(video));
+  } else {
+    galleryVideos.forEach(loadGalleryVideo);
+  }
+</script>
 
 </body>
 </html>
