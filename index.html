@@ -481,10 +481,10 @@
     <div class="retargeting-demo" id="retargeting-demo">
       <h3 class="retargeting-demo-heading">Reaching the first pose</h3>
       <div class="retargeting-methods" role="group" aria-label="Initialization method">
-        <button type="button" data-method="gmr" aria-pressed="false">GMR repeat-5</button>
-        <button type="button" data-method="im" aria-pressed="false">InteractionMesh SQP30</button>
-        <button type="button" data-method="global64" aria-pressed="false">Global IK 64-seed</button>
-        <button type="button" data-method="tpose10" aria-pressed="true">T-pose interpolation · 10 frames</button>
+        <button type="button" data-method="gmr" aria-pressed="false"><span>GMR repeat-5</span></button>
+        <button type="button" data-method="im" aria-pressed="false"><span>InteractionMesh SQP30</span></button>
+        <button type="button" data-method="global64" aria-pressed="false"><span>Global IK 64-seed</span></button>
+        <button type="button" data-method="tpose10" aria-pressed="true"><span>T-pose interpolation · 10 frames</span></button>
       </div>
       <div class="retargeting-controls">
         <p class="retargeting-method-note" id="retargeting-method-note" aria-live="polite">We first fit the robot to the T-pose with five successive GMR solves, then follow the interpolated poses to the first reference frame.</p>
@@ -506,7 +506,7 @@
               <input id="retargeting-step" type="range" min="0" max="10" value="0" aria-label="Initialization step">
             </div>
           </div>
-          <figcaption>Intermediate state</figcaption>
+          <figcaption>Intermediate</figcaption>
         </figure>
         <figure><div class="retargeting-pose"><img data-pose="final" alt="Retargeted first pose"></div><figcaption>End (frame 0)</figcaption></figure>
         <figure><div class="retargeting-pose"><img data-pose="target" alt="SMPL-X first-frame target"></div><figcaption>SMPL-X · frame 0</figcaption></figure>
@@ -517,7 +517,7 @@
       <table class="retargeting-table" aria-describedby="retargeting-benchmark-note">
         <caption>First-frame retargeting benchmark</caption>
         <thead><tr>
-          <th scope="col">Method</th><th scope="col">Time <span>s per clip · first 5 frames</span><span>1,000 clips</span></th>
+          <th scope="col">Method</th><th scope="col" title="Mean seconds per clip through the first five reference frames, measured on 1,000 clips">Time <span>s</span></th>
           <th scope="col">Root position <span>cm</span></th><th scope="col">Heading <span>°</span></th>
           <th scope="col">Joint position <span>root-aligned cm</span></th><th scope="col">Bone direction <span>°</span></th>
           <th scope="col">Link rotation <span>°</span></th>
@@ -526,7 +526,7 @@
           <tr><th scope="row">GMR repeat-5</th><td><strong>0.141</strong></td><td>2.702</td><td>26.403</td><td>13.518</td><td>20.707</td><td>23.787</td></tr>
           <tr><th scope="row">InteractionMesh SQP30</th><td>25.336 <small class="retargeting-time-note">end-to-end</small></td><td>13.204</td><td>4.495</td><td><strong>8.314</strong></td><td>12.954</td><td>30.683</td></tr>
           <tr><th scope="row">Global IK 64-seed</th><td>1.856</td><td><strong>1.559</strong></td><td>9.569</td><td>8.992</td><td>12.122</td><td>11.826</td></tr>
-          <tr class="retargeting-ours"><th scope="row">T-pose interpolation · 10 frames<span class="retargeting-time-note">includes SMPL-X repair on flagged clips</span></th><td>0.175</td><td>1.620</td><td><strong>2.893</strong></td><td>9.023</td><td><strong>10.770</strong></td><td><strong>7.861</strong></td></tr>
+          <tr class="retargeting-ours"><th scope="row">T-pose interpolation · 10 frames</th><td>0.175</td><td>1.620</td><td><strong>2.893</strong></td><td>9.023</td><td><strong>10.770</strong></td><td><strong>7.861</strong></td></tr>
         </tbody>
       </table>
     </div>

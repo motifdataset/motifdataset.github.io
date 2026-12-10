@@ -101,7 +101,6 @@
 .retargeting-methods button {
   padding: 8px 12px;
   border: 0;
-  border-radius: 999px;
   background: transparent;
   color: #505963;
   font: inherit;
@@ -110,24 +109,32 @@
   cursor: pointer;
 }
 
+.retargeting-methods button span {
+  border-radius: .3em;
+  padding: .34em .54em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 .retargeting-methods button:hover {
-  background: #f0f2f5;
   color: #14171d;
 }
 
 .retargeting-methods button[aria-pressed="true"] {
-  background: #222832;
-  color: #fff;
-}
-
-.retargeting-methods button[data-method="tpose10"],
-.retargeting-table .retargeting-ours {
   color: #234b7c;
 }
 
-.retargeting-methods button[data-method="tpose10"][aria-pressed="true"],
+.retargeting-methods button[aria-pressed="true"] span {
+  background: #e4f1ff;
+}
+
+.retargeting-methods button[data-method="tpose10"] {
+  font-weight: 600;
+}
+
 .retargeting-table .retargeting-ours {
   background: #e9f1fb;
+  color: #234b7c;
 }
 
 .retargeting :is(button, select, input):focus-visible {
@@ -150,7 +157,7 @@
   color: #313b46;
   font-size: var(--retargeting-detail-size);
   font-weight: 500;
-  line-height: 1.35;
+  line-height: 1.25;
   text-align: center;
 }
 

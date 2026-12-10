@@ -21,7 +21,7 @@
     im: {
       folder: 'interactionmesh',
       last: 9,
-      note: 'Holosoma defaults to 50 SQP iterations for frame zero and 10 thereafter. The demo increases the first-frame budget up to the benchmark setting of 30.',
+      note: 'Holosoma defaults to 50 SQP iterations at frame 0 and 10 thereafter. We use 30 at frame 0.',
       label: (i) => i ? `SQP budget: ${sqpBudgets[i - 1]}` : 'Initial IK seed',
     },
     global64: {
