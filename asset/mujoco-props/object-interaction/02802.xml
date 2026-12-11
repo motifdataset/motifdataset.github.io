@@ -1,0 +1,10 @@
+<mujoco model="motif_prop_02802">
+  <asset>
+    <material name="motif_prop_material_02802" rgba=".38 .55 .66 1" specular=".22" shininess=".25" />
+  </asset>
+  <worldbody>
+    <body name="motif_prop_02802" mocap="true" pos="0.8562997821620218 1.808254782252226 0.475" quat="0.7185341496005191 0 0 -0.6954916792154014">
+      <geom name="motif_prop_geom_02802" type="box" size="0.36 0.34 0.475" material="motif_prop_material_02802" group="1" contype="0" conaffinity="0" />
+    </body>
+  </worldbody>
+</mujoco>

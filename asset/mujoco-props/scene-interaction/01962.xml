@@ -1,0 +1,7 @@
+<mujoco model="motif_prop_01962">
+  <worldbody>
+    <body name="motif_prop_01962" pos="-1.054277474352919 0.6257899556484615 0">
+      <geom name="motif_prop_01962_00_stone" type="box" size="0.3214543295875583 0.2949486199380301 0.2092292972950095" pos="0 0 0.2092292972950095" quat="0.9997983036446688 0 0 -0.02008362589879008" rgba="0.26 0.47 0.48 1" group="1" contype="0" conaffinity="0" />
+    </body>
+  </worldbody>
+</mujoco>
