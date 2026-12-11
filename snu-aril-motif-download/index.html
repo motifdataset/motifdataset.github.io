@@ -66,6 +66,7 @@
       white-space: nowrap;
     }
     .button:hover { background: #111; }
+    .button.soon { background: #e5e5e5; color: #555; cursor: default; }
     .button svg { width: 1em; height: 1em; }
     .note { color: #444; font-size: 15px; }
     code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; }
@@ -91,13 +92,15 @@
   </p>
   <ul class="bundles" id="bundles"></ul>
   <p class="status" id="status" hidden></p>
-  <p class="note">
+  <p class="note" id="sums-note">
     Checksums: <a id="sums" href="#">SHA256SUMS</a>. Check with <code>sha256sum -c SHA256SUMS --ignore-missing</code>.
   </p>
 
-  <h2>Command line</h2>
-  <p class="note">The download links also work with <code>curl</code> or <code>wget</code>:</p>
-  <pre id="cli"></pre>
+  <section id="cli-section">
+    <h2>Command line</h2>
+    <p class="note">The download links also work with <code>curl</code> or <code>wget</code>:</p>
+    <pre id="cli"></pre>
+  </section>
 
   <h2>License</h2>
   <p class="note">
@@ -108,22 +111,24 @@
 
   <script>
     // Download service (Cloudflare Worker). It redirects each link to the storage CDN.
-    const SERVICE = "https://motif-download.REPLACE_WITH_SUBDOMAIN.workers.dev";
+    // Empty: downloads are not open yet, and the buttons show "Coming soon".
+    const SERVICE = "";
 
     // Shown if the service cannot be reached; replaced by its live manifest otherwise.
     const FALLBACK = [
-      { name: "motif_metadata.zip", description: "Motion table and README" },
-      { name: "motif_captions.zip", description: "Captions: train, validation, test" },
-      { name: "motif_bvh.zip", description: "Skeleton motion (BVH), 60 Hz" },
-      { name: "motif_smplx.zip", description: "SMPL-X motion, 30 Hz" },
-      { name: "motif_retarget.zip", description: "Unitree G1 retarget: GMR, OmniRetarget, ours" },
+      { name: "motif_metadata.zip", bytes: 134099, files: 2, description: "Motion table and README" },
+      { name: "motif_captions.zip", bytes: 2775663, files: 3, description: "Captions: train, validation, test" },
+      { name: "motif_bvh.zip", bytes: 7492307068, files: 7620, description: "Skeleton motion (BVH), 60 Hz" },
+      { name: "motif_smplx.zip", bytes: 8384617645, files: 7620, description: "SMPL-X motion, 30 Hz" },
+      { name: "motif_retarget.zip", bytes: 3961756531, files: 22860, description: "Unitree G1 retarget: GMR, OmniRetarget, ours" },
     ];
     const ICON = '<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M2.5 13.5h11"/></svg>';
     const fileUrl = name => `${SERVICE}/files/${encodeURIComponent(name)}`;
 
     function size(bytes) {
       if (bytes == null) return "";
-      return bytes >= 1e9 ? `${(bytes / 1e9).toFixed(1)} GB` : `${Math.max(1, Math.round(bytes / 1e6))} MB`;
+      if (bytes >= 1e9) return `${(bytes / 1e9).toFixed(1)} GB`;
+      return bytes >= 1e6 ? `${Math.round(bytes / 1e6)} MB` : `${Math.max(1, Math.round(bytes / 1e3))} KB`;
     }
 
     function render(bundles) {
@@ -132,19 +137,23 @@
         const li = document.createElement("li");
         li.className = "bundle";
         li.innerHTML = `<div><div class="name"></div><div class="desc"></div></div>
-          <span class="size"></span><a class="button" download>${ICON}Download</a>`;
+          <span class="size"></span>${SERVICE ? `<a class="button" download>${ICON}Download</a>` : '<span class="button soon">Coming soon</span>'}`;
         li.querySelector(".name").textContent = b.name;
         li.querySelector(".desc").textContent = b.files ? `${b.description} · ${b.files.toLocaleString("en")} files` : b.description;
         li.querySelector(".size").textContent = size(b.bytes);
-        li.querySelector("a").href = fileUrl(b.name);
+        if (SERVICE) li.querySelector("a").href = fileUrl(b.name);
         return li;
       }));
       document.getElementById("cli").textContent =
         bundles.map(b => `curl -L -o ${b.name} ${fileUrl(b.name)}`).join("\n");
     }
 
-    document.getElementById("sums").href = fileUrl("SHA256SUMS");
     render(FALLBACK);
+    if (!SERVICE) {
+      document.getElementById("sums-note").hidden = true;
+      document.getElementById("cli-section").hidden = true;
+    } else {
+    document.getElementById("sums").href = fileUrl("SHA256SUMS");
     fetch(`${SERVICE}/manifest.json`)
       .then(r => r.ok ? r.json() : Promise.reject(r.status))
       .then(m => render(m.bundles))
@@ -153,6 +162,7 @@
         status.textContent = "The download service is not reachable right now. Please try again later.";
         status.hidden = false;
       });
+    }
   </script>
 </body>
 </html>
