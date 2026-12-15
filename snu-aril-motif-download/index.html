@@ -72,6 +72,8 @@
     code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; }
     pre { background: #f6f6f6; padding: 14px 16px; border-radius: 8px; overflow-x: auto; line-height: 1.5; }
     .status { text-align: center; color: #8a1c1c; }
+    .access { text-align: center; margin: 18px 0 22px; }
+    .access .button { margin-top: 10px; }
     @media (max-width: 560px) {
       .bundle { grid-template-columns: 1fr auto; }
       .bundle .size { grid-column: 1; grid-row: 2; }
@@ -90,6 +92,7 @@
     Each file unpacks into a <code>MOTIF/</code> folder. Unzip the ones you need into the same place
     and they combine into one dataset folder. Start with the metadata, which has the README.
   </p>
+  <p class="access" id="access" hidden></p>
   <ul class="bundles" id="bundles"></ul>
   <p class="status" id="status" hidden></p>
   <p class="note" id="sums-note">
@@ -110,11 +113,13 @@
   </p>
 
   <script>
-    // Download service (Cloudflare Worker). It redirects each link to the storage CDN.
+    // Download service (Cloudflare Worker). It checks the personal code and redirects each link to the storage CDN.
     // Empty: downloads are not open yet, and the buttons show "Coming soon".
-    const SERVICE = "";
+    const SERVICE = "https://motif-download.motifdataset.workers.dev";
+    // Request form; after it is submitted, a personal link (this page + #code=...) is emailed.
+    const FORM = "https://forms.gle/ZVwqD59AoVUmUbAv9";
 
-    // Shown if the service cannot be reached; replaced by its live manifest otherwise.
+    // Shown before the live manifest arrives.
     const FALLBACK = [
       { name: "motif_metadata.zip", bytes: 134099, files: 2, description: "Motion table and README" },
       { name: "motif_captions.zip", bytes: 2775663, files: 3, description: "Captions: train, validation, test" },
@@ -123,7 +128,10 @@
       { name: "motif_retarget.zip", bytes: 3961756531, files: 22860, description: "Unitree G1 retarget: GMR, OmniRetarget, ours" },
     ];
     const ICON = '<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M2.5 13.5h11"/></svg>';
-    const fileUrl = name => `${SERVICE}/files/${encodeURIComponent(name)}`;
+    const code = new URLSearchParams(location.hash.slice(1)).get("code");
+    const fileUrl = name => `${SERVICE}/files/${encodeURIComponent(name)}?code=${encodeURIComponent(code)}`;
+    let state = SERVICE ? "checking" : "soon";  // soon | checking | open | closed
+    let bundles = FALLBACK;
 
     function size(bytes) {
       if (bytes == null) return "";
@@ -131,33 +139,77 @@
       return bytes >= 1e6 ? `${Math.round(bytes / 1e6)} MB` : `${Math.max(1, Math.round(bytes / 1e3))} KB`;
     }
 
-    function render(bundles) {
-      const list = document.getElementById("bundles");
-      list.replaceChildren(...bundles.map(b => {
+    function action(name) {
+      if (state === "open") {
+        const a = document.createElement("a");
+        a.className = "button";
+        a.innerHTML = `${ICON}Download`;
+        a.href = fileUrl(name);
+        return a;
+      }
+      const span = document.createElement("span");
+      span.className = "button soon";
+      span.textContent = state === "soon" ? "Coming soon" : state === "checking" ? "Checking…" : "Request access";
+      return span;
+    }
+
+    function render() {
+      document.getElementById("bundles").replaceChildren(...bundles.map(b => {
         const li = document.createElement("li");
         li.className = "bundle";
-        li.innerHTML = `<div><div class="name"></div><div class="desc"></div></div>
-          <span class="size"></span>${SERVICE ? `<a class="button" download>${ICON}Download</a>` : '<span class="button soon">Coming soon</span>'}`;
+        li.innerHTML = '<div><div class="name"></div><div class="desc"></div></div><span class="size"></span>';
         li.querySelector(".name").textContent = b.name;
         li.querySelector(".desc").textContent = b.files ? `${b.description} · ${b.files.toLocaleString("en")} files` : b.description;
         li.querySelector(".size").textContent = size(b.bytes);
-        if (SERVICE) li.querySelector("a").href = fileUrl(b.name);
+        li.append(action(b.name));
         return li;
       }));
-      document.getElementById("cli").textContent =
-        bundles.map(b => `curl -L -o ${b.name} ${fileUrl(b.name)}`).join("\n");
+      const open = state === "open";
+      document.getElementById("sums-note").hidden = !open;
+      document.getElementById("cli-section").hidden = !open;
+      if (open) {
+        document.getElementById("sums").href = fileUrl("SHA256SUMS");
+        document.getElementById("cli").textContent =
+          bundles.map(b => `curl -L -o ${b.name} "${fileUrl(b.name)}"`).join("\n");
+      }
     }
 
-    render(FALLBACK);
-    if (!SERVICE) {
-      document.getElementById("sums-note").hidden = true;
-      document.getElementById("cli-section").hidden = true;
-    } else {
-    document.getElementById("sums").href = fileUrl("SHA256SUMS");
-    fetch(`${SERVICE}/manifest.json`)
-      .then(r => r.ok ? r.json() : Promise.reject(r.status))
-      .then(m => render(m.bundles))
-      .catch(() => {
+    function showAccess(message) {
+      const access = document.getElementById("access");
+      access.replaceChildren(document.createTextNode(message), document.createElement("br"));
+      const a = document.createElement("a");
+      a.className = "button";
+      a.href = FORM;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = "Request form";
+      access.append(a);
+      access.hidden = false;
+    }
+
+    render();
+    if (SERVICE) {
+      fetch(`${SERVICE}/manifest.json`)
+        .then(r => r.ok ? r.json() : Promise.reject(r.status))
+        .then(m => { bundles = m.bundles; render(); })
+        .catch(() => {});
+      const check = code
+        ? fetch(`${SERVICE}/check?code=${encodeURIComponent(code)}`).then(r => r.json())
+        : Promise.resolve({ ok: false, missing: true });
+      check.then(result => {
+        state = result.ok ? "open" : "closed";
+        render();
+        const access = document.getElementById("access");
+        if (result.ok) {
+          const until = new Date(result.expires * 1000).toLocaleString("en", { dateStyle: "medium", timeStyle: "short" });
+          access.textContent = `Your personal download link works until ${until}. Please do not share it.`;
+          access.hidden = false;
+        } else if (result.missing) {
+          showAccess("Fill in the request form, and a personal download link will be sent to your email.");
+        } else {
+          showAccess("This download link has expired or is not valid. Please fill in the request form again.");
+        }
+      }).catch(() => {
         const status = document.getElementById("status");
         status.textContent = "The download service is not reachable right now. Please try again later.";
         status.hidden = false;
