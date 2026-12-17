@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
   <title>SNU MOTIF Dataset · Download</title>
   <style>
     @font-face {
@@ -92,18 +93,27 @@
     Each file unpacks into a <code>MOTIF/</code> folder. Unzip the ones you need into the same place
     and they combine into one dataset folder. Start with the metadata, which has the README.
   </p>
-  <p class="access" id="access" hidden></p>
+  <p class="access" id="access" aria-live="polite" hidden></p>
   <ul class="bundles" id="bundles"></ul>
-  <p class="status" id="status" hidden></p>
-  <p class="note" id="sums-note">
+  <p class="status" id="status" role="status" hidden></p>
+  <p class="note" id="sums-note" hidden>
     Checksums: <a id="sums" href="#">SHA256SUMS</a>. Check with <code>sha256sum -c SHA256SUMS --ignore-missing</code>.
   </p>
 
-  <section id="cli-section">
+  <section id="cli-section" hidden>
     <h2>Command line</h2>
-    <p class="note">The download links also work with <code>curl</code> or <code>wget</code>:</p>
-    <pre id="cli"></pre>
+    <p class="note">Copy the URL of a Download button and paste it at the prompt. Use the filename
+      of the bundle you selected in place of <code>motif_metadata.zip</code>.</p>
+    <pre><code>read -rs -p 'Personal download URL: ' download_url
+printf '\n'
+curl --fail --location --output motif_metadata.zip "$download_url"
+unset download_url</code></pre>
   </section>
+
+  <noscript>
+    <p class="note">Enable JavaScript to open your personal download link, or visit the
+      <a href="https://forms.gle/ZVwqD59AoVUmUbAv9" rel="noreferrer">request form</a>.</p>
+  </noscript>
 
   <h2>License</h2>
   <p class="note">
@@ -145,11 +155,13 @@
         a.className = "button";
         a.innerHTML = `${ICON}Download`;
         a.href = fileUrl(name);
+        a.referrerPolicy = "no-referrer";
+        a.setAttribute("aria-label", `Download ${name}`);
         return a;
       }
       const span = document.createElement("span");
       span.className = "button soon";
-      span.textContent = state === "soon" ? "Coming soon" : state === "checking" ? "Checking…" : "Request access";
+      span.textContent = state === "soon" ? "Coming soon" : state === "checking" ? "Checking…" : "Access required";
       return span;
     }
 
@@ -167,10 +179,12 @@
       const open = state === "open";
       document.getElementById("sums-note").hidden = !open;
       document.getElementById("cli-section").hidden = !open;
+      const sums = document.getElementById("sums");
       if (open) {
-        document.getElementById("sums").href = fileUrl("SHA256SUMS");
-        document.getElementById("cli").textContent =
-          bundles.map(b => `curl -L -o ${b.name} "${fileUrl(b.name)}"`).join("\n");
+        sums.href = fileUrl("SHA256SUMS");
+        sums.referrerPolicy = "no-referrer";
+      } else {
+        sums.removeAttribute("href");
       }
     }
 
@@ -181,7 +195,7 @@
       a.className = "button";
       a.href = FORM;
       a.target = "_blank";
-      a.rel = "noopener";
+      a.rel = "noopener noreferrer";
       a.textContent = "Request form";
       access.append(a);
       access.hidden = false;
@@ -191,10 +205,26 @@
     if (SERVICE) {
       fetch(`${SERVICE}/manifest.json`)
         .then(r => r.ok ? r.json() : Promise.reject(r.status))
-        .then(m => { bundles = m.bundles; render(); })
+        .then(m => {
+          if (!Array.isArray(m.bundles)) return;
+          bundles = FALLBACK.map(bundle => {
+            const live = m.bundles.find(entry => entry?.name === bundle.name);
+            const bytes = Number.isSafeInteger(live?.bytes) && live.bytes > 0 ? live.bytes : bundle.bytes;
+            return { ...bundle, bytes };
+          });
+          render();
+        })
         .catch(() => {});
       const check = code
-        ? fetch(`${SERVICE}/check?code=${encodeURIComponent(code)}`).then(r => r.json())
+        ? fetch(`${SERVICE}/check?code=${encodeURIComponent(code)}`, {
+            cache: "no-store", referrerPolicy: "no-referrer", credentials: "omit",
+          }).then(async response => {
+            if (response.status !== 200 && response.status !== 403) throw new Error("Check unavailable");
+            const result = await response.json();
+            if (response.ok && result.ok === true && Number.isFinite(result.expires)) return result;
+            if (response.status === 403 && result.ok === false) return result;
+            throw new Error("Invalid check response");
+          })
         : Promise.resolve({ ok: false, missing: true });
       check.then(result => {
         state = result.ok ? "open" : "closed";
@@ -202,7 +232,7 @@
         const access = document.getElementById("access");
         if (result.ok) {
           const until = new Date(result.expires * 1000).toLocaleString("en", { dateStyle: "medium", timeStyle: "short" });
-          access.textContent = `Your personal download link works until ${until}. Please do not share it.`;
+          access.textContent = `Your personal download link works until ${until}. Keep it private, like a password.`;
           access.hidden = false;
         } else if (result.missing) {
           showAccess("Fill in the request form, and a personal download link will be sent to your email.");
@@ -210,6 +240,8 @@
           showAccess("This download link has expired or is not valid. Please fill in the request form again.");
         }
       }).catch(() => {
+        state = "closed";
+        render();
         const status = document.getElementById("status");
         status.textContent = "The download service is not reachable right now. Please try again later.";
         status.hidden = false;
