@@ -55,7 +55,7 @@
 <body>
   <header>
     <h1>MOTIF Dataset License</h1>
-    <p class="subtitle">Version 1.0</p>
+    <p class="subtitle">Version 1.1</p>
     <a class="back" href="../">Project page</a>
   </header>
 
@@ -63,7 +63,7 @@
 <p><strong>Licensor:</strong> Seoul National University and the National IT Industry Promotion Agency (NIPA), Republic of Korea<br />
 <strong>Contact:</strong> Jooyoung Bae (<a href="mailto:jbae49@snu.ac.kr">jbae49@snu.ac.kr</a>), Kyung-Rok Rho (<a href="mailto:gogi05@snu.ac.kr">gogi05@snu.ac.kr</a>)</p>
 <h2>Summary</h2>
-<p>MOTIF is free to use for research and, with registration, for commercial work, including model training. You may not sell or redistribute the dataset. SMPL-X files are for non-commercial use only.</p>
+<p>MOTIF is free to use for research and, with registration, for commercial work, including model training. You may not sell or redistribute the dataset. SMPL-X and Unitree G1 files are for non-commercial use only.</p>
 <div class="table"><table>
 <thead>
 <tr>
@@ -74,12 +74,12 @@
 </thead>
 <tbody>
 <tr>
-<td>BVH, Unitree G1, captions, metadata</td>
+<td>BVH, captions, metadata</td>
 <td>Yes</td>
 <td>Yes, for registered organizations</td>
 </tr>
 <tr>
-<td>SMPL-X</td>
+<td>SMPL-X, Unitree G1</td>
 <td>Yes</td>
 <td>No</td>
 </tr>
@@ -90,8 +90,9 @@
 <p>This license covers the SNU MOTIF Dataset. You accept it by submitting the request form or by downloading or using the dataset. If you accept for an organization, you confirm that you are authorized to do so, and "you" means that organization.</p>
 <ul>
 <li><strong>Dataset</strong>: the files we provide through the MOTIF download page, in whole or in part, including copies.</li>
-<li><strong>Open Files</strong>: the BVH motions, Unitree G1 motions, captions, and metadata.</li>
+<li><strong>Open Files</strong>: the BVH motions, captions, and metadata.</li>
 <li><strong>SMPL-X Files</strong>: the SMPL-X motions, including the joint positions stored with them.</li>
+<li><strong>G1 Files</strong>: the motions retargeted to the Unitree G1 robot.</li>
 <li><strong>Converted Data</strong>: motion data or captions made by changing the Dataset, such as by converting formats, retargeting, mirroring, resampling, trimming, translating, or merging with other data.</li>
 <li><strong>Trained Model</strong>: a model trained or fine-tuned with the Dataset or Converted Data.</li>
 <li><strong>Commercial use</strong>: use mainly intended for commercial advantage or payment, including a company's internal product development.</li>
@@ -116,9 +117,9 @@
 </ul>
 <p>Your staff, students, and contractors may use your copy for your permitted work if they follow this license. You may store it with a cloud provider if access stays private. You are responsible for their use. Collaborators at other organizations must request their own copy.</p>
 <h2 id="section-5">5. SMPL-X and other third-party rights</h2>
-<p>The SMPL-X Files are for non-commercial use only, and registration does not change this. The same limit applies to Converted Data and Trained Models made from the SMPL-X Files.</p>
-<p>The G1 motions are Open Files. We made them by fitting our BVH motions to the SMPL-X model and retargeting the result to the robot. They contain robot poses and joint angles, and do not contain the SMPL-X model. The limit above does not apply to the G1 motions as we provide them.</p>
-<p>This license covers only the rights the Licensor holds. It grants no rights in the SMPL-X model, and we do not guarantee that third parties, including the SMPL-X licensor, have no claims over the SMPL-X Files or the G1 motions. If you use the SMPL-X model, follow the <a href="https://smpl-x.is.tue.mpg.de/modellicense.html">SMPL-X Model License</a> or obtain a commercial license for it.</p>
+<p>The SMPL-X Files and G1 Files are for non-commercial use only, and registration does not change this. The same limit applies to Converted Data and Trained Models made from the SMPL-X Files or G1 Files.</p>
+<p>We made the G1 Files by fitting our BVH motions to the SMPL-X model and retargeting the result to the robot. They contain robot poses and joint angles, and do not contain the SMPL-X model.</p>
+<p>This license covers only the rights the Licensor holds. It grants no rights in the SMPL-X model, and we do not guarantee that third parties, including the SMPL-X licensor, have no claims over the SMPL-X Files or the G1 Files. If you use the SMPL-X model, follow the <a href="https://smpl-x.is.tue.mpg.de/modellicense.html">SMPL-X Model License</a> or obtain a commercial license for it.</p>
 <p>Some dance motions may follow existing choreography. This license does not cover rights in that choreography, and you are responsible for any permission your use requires.</p>
 <h2 id="section-6">6. Credit</h2>
 <p>Cite the <a href="https://arxiv.org/abs/2612.28923">MOTIF paper</a> in publications that use the Dataset, Converted Data, or a Trained Model.</p>
